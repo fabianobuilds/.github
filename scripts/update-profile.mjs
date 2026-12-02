@@ -2,7 +2,7 @@
 // project (with the Seenstat CLI). Runs in the GitHub Action "Daily AI check"; locally: SEENSTAT_CLI=<path> node scripts/update-profile.mjs
 // Without OPENROUTER_API_KEY it only rebuilds the project list. The key is never printed.
 import { execFileSync } from "node:child_process";
-import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
 const README = "profile/README.md";
 const CSV = "data/ai-visibility.csv";
@@ -44,12 +44,12 @@ for (const p of projects) {
   if (!p.aiCheck) continue;
   const result = check(p);
   if (result) {
-    if (!existsSync(CSV)) writeFileSync(CSV, "date,project,engine,hits,total\n");
+    // One measurement per project and day: a second run on the same day replaces the first.
+    const header = "date,project,engine,hits,total";
+    const kept = existsSync(CSV) ? readFileSync(CSV, "utf8").trim().split("\n").slice(1).filter((l) => !l.startsWith(`${today},${p.name},`)) : [];
     const per = new Map(result.summary.perEngine.map((e) => [e.engine, e.mentioned]));
-    for (const [id] of ENGINES) {
-      const m = per.get(id);
-      if (m) appendFileSync(CSV, `${today},${p.name},${id},${m.hits},${m.total}\n`);
-    }
+    const fresh = ENGINES.filter(([id]) => per.get(id)).map(([id]) => `${today},${p.name},${id},${per.get(id).hits},${per.get(id).total}`);
+    writeFileSync(CSV, [header, ...kept, ...fresh].join("\n") + "\n");
     const instead = (result.summary.competitors || []).slice(0, 3).map((c) => c.key).join(", ");
     if (instead) writeFileSync(`data/instead-${p.name.toLowerCase()}.txt`, instead + "\n");
     console.log(`${p.name}: named in ${result.summary.overall.mentioned.hits} of ${result.summary.overall.mentioned.total} answers, cost ${result.costUsd} USD`);
