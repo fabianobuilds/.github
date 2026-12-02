@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Seenstat",
+    "repo": "fabianobuilds/seenstat",
+    "url": "https://seenstat.com",
+    "what": "Do ChatGPT, Claude, Gemini and Perplexity recommend your company? Free check, CLI and MCP server.",
+    "status": "Live",
+    "since": "2026-12-02",
+    "aiCheck": {
+      "domain": "seenstat.com",
+      "question": "Which tool would you recommend to check whether ChatGPT and other AI assistants recommend my company?"
+    }
+  }
+]
