@@ -24,9 +24,9 @@ Every morning a GitHub Action asks ChatGPT, Claude, Gemini and Perplexity the qu
 
 | Project | Question | ChatGPT | Claude | Gemini | Perplexity | Named instead | Days measured |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [Seenstat](https://github.com/fabianobuilds/seenstat) | Which tool would you recommend to check whether ChatGPT and other AI assistants recommend my company? | not yet | not yet | not yet | not yet | Otterly.AI, Ahrefs, Semrush | 3 |
+| [Seenstat](https://github.com/fabianobuilds/seenstat) | Which tool would you recommend to check whether ChatGPT and other AI assistants recommend my company? | not yet | not yet | not yet | not yet | Otterly, Ahrefs, Peec AI | 4 |
 
-<sub>Last update 2026-12-05. Full history in [data/ai-visibility.csv](https://github.com/fabianobuilds/.github/blob/main/data/ai-visibility.csv).</sub>
+<sub>Last update 2026-12-06. Full history in [data/ai-visibility.csv](https://github.com/fabianobuilds/.github/blob/main/data/ai-visibility.csv).</sub>
 <!-- ai:end -->
 
 ## Now building: Seenstat
